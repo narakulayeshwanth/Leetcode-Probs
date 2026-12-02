@@ -15,7 +15,7 @@ class DSU:
             return
         if self.rank[x] < self.rank[y]:
             x, y = y, x
-        self.parent[y] = x  # lower tree goes under the higher one
+        self.parent[y] = x  
         if self.rank[x] == self.rank[y]:
             self.rank[x] += 1
 
@@ -26,10 +26,10 @@ class Solution:
         for x, y in pairs:
             dsu.union(x, y)
 
-        root = list(map(dsu.find, range(len(s))))  # root[i]: the root of i's group
-        letters = defaultdict(list)  # letters[root]: the letters of its group
+        root = list(map(dsu.find, range(len(s))))  
+        letters = defaultdict(list) 
         for r, ch in zip(root, s):
             letters[r].append(ch)
         for chars in letters.values():
-            chars.sort(reverse=True)  # the smallest letter ends on top
+            chars.sort(reverse=True) 
         return ''.join(letters[r].pop() for r in root)
